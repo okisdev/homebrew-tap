@@ -1,17 +1,26 @@
 class Tab < Formula
-  desc "Terminal autocomplete plugin with fuzzy history matching"
+  desc "Cross-platform terminal autocomplete plugin with fuzzy history matching"
   homepage "https://github.com/okisdev/tab"
-  version "0.7.3"
+  version "0.7.4"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/okisdev/tab/releases/download/v0.7.3/tab_v0.7.3_darwin_arm64.tar.gz"
-      sha256 "d070c12fb7c5927089bb1228c1c5ab91adf45c895d90bd092dbed9c108683967"
+      url "https://github.com/okisdev/tab/releases/download/v0.7.4/tab_v0.7.4_darwin_arm64.tar.gz"
+      sha256 "9d8c008c47dcb91ea9734e5508f2635a515f4ac4e7bc90fc05d1dd1dbf49e615"
+    else
+      url "https://github.com/okisdev/tab/releases/download/v0.7.4/tab_v0.7.4_darwin_amd64.tar.gz"
+      sha256 "0af393f04d6cfad76238ddec079a24a7a78b41f929cd59889fe6e98ab368ab5b"
     end
-    if Hardware::CPU.intel?
-      url "https://github.com/okisdev/tab/releases/download/v0.7.3/tab_v0.7.3_darwin_amd64.tar.gz"
-      sha256 "dd860ca753542724efc0caea0580908e74e90c27f1a77b8360d20e340d83a7b7"
+  end
+
+  on_linux do
+    if Hardware::CPU.arm?
+      url "https://github.com/okisdev/tab/releases/download/v0.7.4/tab_v0.7.4_linux_arm64.tar.gz"
+      sha256 "068e93fe84845bb2e3df8e8da35d98964ef9ccd832ae0251e4edd2dfdb248484"
+    else
+      url "https://github.com/okisdev/tab/releases/download/v0.7.4/tab_v0.7.4_linux_amd64.tar.gz"
+      sha256 "71a5a1142063596a854eb5c86de2ad58d5894ce3fa310bcee4e6e8289cad344e"
     end
   end
 
@@ -22,10 +31,12 @@ class Tab < Formula
 
   def caveats
     <<~EOS
-      To activate tab, add to your ~/.zshrc:
-        eval "\$(tab init zsh)"
+      activate tab in your shell:
+        zsh:  eval "\$(tab init zsh)"   # ~/.zshrc
+        bash: eval "\$(tab init bash)"  # ~/.bashrc
+        fish: tab init fish > ~/.config/fish/conf.d/tab.fish
 
-      Then install the background service:
+      then install the background service:
         tab install
     EOS
   end
