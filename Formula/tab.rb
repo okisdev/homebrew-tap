@@ -1,26 +1,26 @@
 class Tab < Formula
   desc "Cross-platform terminal autocomplete plugin with fuzzy history matching"
   homepage "https://github.com/okisdev/tab"
-  version "0.7.4"
+  version "0.7.5"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/okisdev/tab/releases/download/v0.7.4/tab_v0.7.4_darwin_arm64.tar.gz"
-      sha256 "9d8c008c47dcb91ea9734e5508f2635a515f4ac4e7bc90fc05d1dd1dbf49e615"
+      url "https://github.com/okisdev/tab/releases/download/v0.7.5/tab_v0.7.5_darwin_arm64.tar.gz"
+      sha256 "04aec8d2b7c7d0fe402eba943bd1b516666fb7af65a408bcbe94ebf4d7047f7b"
     else
-      url "https://github.com/okisdev/tab/releases/download/v0.7.4/tab_v0.7.4_darwin_amd64.tar.gz"
-      sha256 "0af393f04d6cfad76238ddec079a24a7a78b41f929cd59889fe6e98ab368ab5b"
+      url "https://github.com/okisdev/tab/releases/download/v0.7.5/tab_v0.7.5_darwin_amd64.tar.gz"
+      sha256 "d92c39b6819506ab2ee6f3ae6df981a41c9a69af975597a9f666e7f3e5772016"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/okisdev/tab/releases/download/v0.7.4/tab_v0.7.4_linux_arm64.tar.gz"
-      sha256 "068e93fe84845bb2e3df8e8da35d98964ef9ccd832ae0251e4edd2dfdb248484"
+      url "https://github.com/okisdev/tab/releases/download/v0.7.5/tab_v0.7.5_linux_arm64.tar.gz"
+      sha256 "cebdcb5c0b0ef429e116adffa75c162f7367d37810069e615b754845baa35bae"
     else
-      url "https://github.com/okisdev/tab/releases/download/v0.7.4/tab_v0.7.4_linux_amd64.tar.gz"
-      sha256 "71a5a1142063596a854eb5c86de2ad58d5894ce3fa310bcee4e6e8289cad344e"
+      url "https://github.com/okisdev/tab/releases/download/v0.7.5/tab_v0.7.5_linux_amd64.tar.gz"
+      sha256 "54181eed3faa4ce4b107e49c6f9a2da856e31f4055b68ddac41ef7d28aeefba6"
     end
   end
 
